@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  lampac-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lampac-server
+    ports:
+      - "9116:9116"
+    environment:
+      - NODE_ENV=production
+      - LOG_LEVEL=info
+      - PORT=9116
+      - HOST=0.0.0.0
+    volumes:
+      # Uncomment to persist configuration and data
+      # - ./lampac-docker/config/init.conf.json:/app/config/init.conf.json
+      # - ./lampac-docker/data:/app/data
+      # - ./lampac-docker/cache:/app/cache
+    restart: unless-stopped
+    networks:
+      - lampac-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9116/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+networks:
+  lampac-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24

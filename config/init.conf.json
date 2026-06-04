@@ -1,0 +1,33 @@
+{
+  "listen": {
+    "port": 9116,
+    "host": "0.0.0.0"
+  },
+  "providers": {
+    "vod": {
+      "enabled": true
+    },
+    "iptv": {
+      "enabled": true
+    },
+    "torrent": {
+      "enabled": false
+    },
+    "tmdb": {
+      "enabled": true,
+      "apiKey": ""
+    }
+  },
+  "cache": {
+    "ttl": 3600,
+    "maxSize": "1GB"
+  },
+  "transcoding": {
+    "enabled": false,
+    "maxConcurrent": 5
+  },
+  "security": {
+    "requireAuth": false,
+    "apiKey": ""
+  }
+}
